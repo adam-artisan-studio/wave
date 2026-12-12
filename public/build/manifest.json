@@ -1,0 +1,26 @@
+{
+  "resources/css/filament/admin/theme.css": {
+    "file": "assets/theme-BSWqermB.css",
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ],
+    "src": "resources/css/filament/admin/theme.css",
+    "isEntry": true
+  },
+  "resources/themes/anchor/assets/css/app.css": {
+    "file": "assets/app-DR6_pxf7.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/themes/anchor/assets/css/app.css",
+    "isEntry": true
+  },
+  "resources/themes/anchor/assets/js/app.js": {
+    "file": "assets/app-B3L6DA00.js",
+    "name": "app",
+    "src": "resources/themes/anchor/assets/js/app.js",
+    "isEntry": true
+  }
+}
