@@ -1,93 +1,110 @@
 <?php
-    use Filament\Forms\Components\Toggle;
-    use Filament\Forms\Components\Radio;
     use Livewire\Volt\Component;
     use function Laravel\Folio\{middleware, name};
-    use Filament\Forms\Concerns\InteractsWithForms;
-    use Filament\Forms\Contracts\HasForms;
-    use Filament\Forms\Form;
-    use Filament\Schemas\Schema;
     use Filament\Notifications\Notification;
     use Wave\ActivityLog;
     
     middleware(['auth', 'verified']);
-    name('settings.privacy');
+    name('settings.api-subscriptions');
 
-	new class extends Component implements HasForms
+	new class extends Component
 	{
-        use InteractsWithForms;
+        public array $connected = [];
 
-        public ?array $data = [];
+        public ?string $sheetProvider = null;
+
+        public string $sheetState = 'idle';
+
+        public string $sheetError = '';
 
         public function mount(): void
         {
-            $settings = auth()->user()->privacy_settings ?? $this->getDefaultSettings();
-            $this->form->fill($settings);
-        }
+            $stored = auth()->user()->api_providers ?? [];
 
-        public function form(Schema $schema): Schema
-        {
-            return $schema
-                ->components([
-                    Radio::make('profile_visibility')
-                        ->label('Profile Visibility')
-                        ->helperText('Control who can view your profile')
-                        ->options([
-                            'public' => 'Public - Anyone can view your profile',
-                            'private' => 'Private - Only you can view your profile',
-                        ])
-                        ->default('public')
-                        ->inline(false),
-                    Toggle::make('show_email')
-                        ->label('Show Email on Profile')
-                        ->helperText('Display your email address on your public profile')
-                        ->default(false),
-                    Toggle::make('allow_search_engines')
-                        ->label('Allow Search Engine Indexing')
-                        ->helperText('Add noindex meta tag to prevent search engines from indexing your profile')
-                        ->default(true),
-                ])
-                ->statePath('data');
-        }
-        
-        public function save(): void
-        {
-            $state = $this->form->getState();
-            $this->validate();
-
-            $oldSettings = auth()->user()->privacy_settings ?? [];
-            
-            auth()->user()->forceFill([
-                'privacy_settings' => $state
-            ])->save();
-
-            // Log privacy changes
-            $changes = [];
-            foreach ($state as $key => $value) {
-                if (!isset($oldSettings[$key]) || $oldSettings[$key] !== $value) {
-                    $changes[] = $key;
-                }
+            foreach (array_keys($this->providers()) as $slug) {
+                $this->connected[$slug] = ! empty($stored[$slug]) && $this->checkProvider($slug);
             }
-            
-            if (!empty($changes)) {
-                ActivityLog::log('privacy_updated', 'Privacy settings updated: ' . implode(', ', $changes), [
-                    'changed_settings' => $changes
+
+            if ($this->connected !== array_intersect_key($stored, $this->connected)) {
+                $this->persist();
+            }
+        }
+
+        public function openSheet(string $slug): void
+        {
+            if (! array_key_exists($slug, $this->providers()) || ! empty($this->connected[$slug])) {
+                return;
+            }
+
+            $this->sheetProvider = $slug;
+            $this->sheetState = 'connecting';
+            $this->sheetError = '';
+        }
+
+        public function startConnection(): void
+        {
+            if ($this->sheetProvider === null) {
+                return;
+            }
+
+            $this->sheetState = 'connecting';
+
+            if ($this->performConnection($this->sheetProvider)) {
+                $slug = $this->sheetProvider;
+                $this->connected[$slug] = true;
+                $this->persist();
+
+                ActivityLog::log('api_provider_connected', 'Connected API provider: ' . $this->providers()[$slug], [
+                    'provider' => $slug
                 ]);
+
+                Notification::make()
+                    ->title('Connected to ' . $this->providers()[$slug])
+                    ->success()
+                    ->send();
+
+                $this->closeSheet();
+
+                return;
             }
 
-            Notification::make()
-                ->title('Successfully saved privacy settings')
-                ->success()
-                ->send();
+            $this->sheetState = 'error';
+            $this->sheetError = 'We could not connect to ' . $this->providers()[$this->sheetProvider] . '. Please try again.';
         }
 
-        private function getDefaultSettings(): array
+        public function closeSheet(): void
         {
-            return config('privacy.defaults', [
-                'profile_visibility' => 'public',
-                'show_email' => false,
-                'allow_search_engines' => true,
-            ]);
+            $this->sheetProvider = null;
+            $this->sheetState = 'idle';
+            $this->sheetError = '';
+        }
+
+        public function providers(): array
+        {
+            return [
+                'claude' => 'Claude',
+                'codex' => 'Codex',
+                'google' => 'Google',
+            ];
+        }
+
+        private function persist(): void
+        {
+            auth()->user()->forceFill([
+                'api_providers' => $this->connected
+            ])->save();
+        }
+
+        // Re-check a stored connection. Replace with a real token check.
+        private function checkProvider(string $slug): bool
+        {
+            return true;
+        }
+
+        // Start the provider's standard browser sign-in. Replace with the real flow.
+        private function performConnection(string $slug): bool
+        {
+            return false;
         }
 
 	}
@@ -95,35 +112,60 @@
 ?>
 
 <x-layouts.app>
-    @volt('settings.privacy') 
+    @volt('settings.api-subscriptions') 
         <div class="relative">
             <x-app.settings-layout
-                title="Privacy Settings"
-                description="Control your privacy and what information is visible to others."
+                title="API Subscriptions"
+                description="Connect your AI provider accounts to use their subscriptions."
             >
-                <form wire:submit="save" class="w-full max-w-lg space-y-6">
-                    {{ $this->form }}
-                    <div class="w-full pt-6 text-right">
-                        <x-button type="submit">Save Settings</x-button>
-                    </div>
-                </form>
+                <div class="w-full max-w-lg space-y-4">
+                    <h4 class="text-sm font-medium text-zinc-900 dark:text-zinc-100">API Providers</h4>
 
-                <!-- Privacy Information -->
-                <div class="mt-8 max-w-lg">
-                    <div class="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-                        <div class="flex gap-3">
-                            <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
-                            </svg>
-                            <div class="flex-1">
-                                <h4 class="text-sm font-medium text-blue-900 dark:text-blue-100">Your Privacy Matters</h4>
-                                <p class="mt-1 text-sm text-blue-800 dark:text-blue-200">
-                                    These settings help you control your privacy and data. Changes take effect immediately and you can update them at any time.
-                                </p>
+                    <div class="space-y-3">
+                        @foreach ($this->providers() as $slug => $label)
+                            <div wire:key="provider-{{ $slug }}" class="flex items-center justify-between gap-4 p-4 border rounded-lg border-zinc-200 dark:border-zinc-700">
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-sm font-medium text-zinc-900 dark:text-zinc-100">{{ $label }}</div>
+                                    <p class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">{{ ! empty($connected[$slug]) ? 'Connected' : 'Not connected' }}</p>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    @if (! empty($connected[$slug]))
+                                        <span class="inline-flex items-center gap-1 text-sm font-medium text-green-600 dark:text-green-400">
+                                            <x-phosphor-check-circle-duotone class="w-5 h-5" />
+                                            Connected
+                                        </span>
+                                    @else
+                                        <x-button type="button" wire:click="openSheet('{{ $slug }}')" :disabled="$sheetProvider === $slug">Connect</x-button>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                @if ($sheetProvider)
+                    <div class="fixed inset-0 z-50 flex items-end justify-center p-4 bg-black/30 sm:items-center" wire:init="startConnection">
+                        <div class="w-full max-w-sm p-5 space-y-4 bg-white border rounded-lg shadow-lg dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700">
+                            <h4 class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Connect {{ $this->providers()[$sheetProvider] }}</h4>
+
+                            @if ($sheetState === 'error')
+                                <p class="text-sm text-red-600 dark:text-red-400">{{ $sheetError }}</p>
+                            @else
+                                <div class="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-300">
+                                    <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+                                    <span>Connecting...</span>
+                                </div>
+                            @endif
+
+                            <div class="flex justify-end gap-2 pt-2">
+                                <x-button type="button" color="gray" wire:click="closeSheet">Cancel</x-button>
+                                @if ($sheetState === 'error')
+                                    <x-button type="button" wire:click="startConnection">Try again</x-button>
+                                @endif
                             </div>
                         </div>
                     </div>
-                </div>
+                @endif
 
             </x-app.settings-layout>
         </div>
