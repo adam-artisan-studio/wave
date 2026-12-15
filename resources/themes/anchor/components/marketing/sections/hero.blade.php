@@ -13,28 +13,7 @@
             </div>
         </div>
         <div class="flex justify-center items-center mt-12 w-full lg:w-1/2 lg:mt-0">
-            <svg role="img" aria-label="Illustration of software being shipped as a rocket leaves its launch pad" class="relative w-full h-auto text-zinc-900 lg:scale-125 xl:translate-x-6" style="max-width:450px;" width="450" height="450" viewBox="0 0 450 450" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-                <!-- Launch tower -->
-                <path d="M70 405V140M105 405V140M62 140h51M87 140v-28" />
-                <path d="M70 405l35-44-35-44 35-44-35-44 35-44-35-45" />
-                <path d="M105 185h66M105 201h63" />
-                <!-- Rocket -->
-                <path d="M225 40c40 35 60 95 55 190l-10 70h-90l-10-70c-5-95 15-155 55-190Z" />
-                <path d="M190 104q35 14 70 0" />
-                <circle cx="225" cy="165" r="28" />
-                <circle cx="225" cy="165" r="18" />
-                <path d="M173 232c-33 18-48 53-45 98l52-40M277 232c33 18 48 53 45 98l-52-40M225 240v60" />
-                <path d="M195 300l-7 22h74l-7-22" />
-                <!-- Flame -->
-                <path d="M198 322c-8 28 12 40 27 68 15-28 35-40 27-68" />
-                <path d="M214 322c-4 18 6 26 11 38 5-12 15-20 11-38" />
-                <!-- Smoke -->
-                <path fill="#fff" d="M94 405c-4-22 26-35 50-23 4-22 36-32 56-12 14 4 20 20 12 35M238 405c-8-15-2-31 12-35 20-20 52-10 56 12 24-12 54 1 50 23" />
-                <path d="M40 405h370" />
-                <!-- Motion lines and stars -->
-                <path d="M140 90v45M125 150v20M310 100v45M330 165v30" />
-                <path d="M360 55v24M348 67h24M135 38v18M126 47h18M390 210v18M381 219h18" />
-            </svg>
+            <img alt="Wave Character" class="relative w-full lg:scale-125 xl:translate-x-6" src="/wave/img/character.png" style="max-width:450px;">
         </div>
     </div>
     <div class="flex-shrink-0 lg:h-[150px] flex border-t border-zinc-200 items-center w-full bg-white">
