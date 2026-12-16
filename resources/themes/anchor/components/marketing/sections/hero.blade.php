@@ -14,19 +14,59 @@
         </div>
         <div class="flex justify-center items-center mt-12 w-full lg:w-1/2 lg:mt-0">
             <svg role="img" aria-label="Layered ocean waves" class="relative w-full h-auto lg:scale-110 xl:translate-x-6" style="max-width:450px;" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <style>
+                    @media (prefers-reduced-motion: no-preference) {
+                        .hero-wave {
+                            animation: hero-wave-roll var(--wave-duration) linear infinite;
+                        }
+                    }
+                    @keyframes hero-wave-roll {
+                        to { transform: translateX(calc(-1 * var(--wave-length))); }
+                    }
+                </style>
                 <defs>
                     <clipPath id="hero-wave-clip">
                         <circle cx="200" cy="200" r="200" />
                     </clipPath>
+                    <linearGradient id="hero-wave-1" x1="0" y1="145" x2="0" y2="245" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#d9f0fb" />
+                        <stop offset="0.45" stop-color="#b5ddf2" />
+                        <stop offset="1" stop-color="#8fc8e7" />
+                    </linearGradient>
+                    <linearGradient id="hero-wave-2" x1="0" y1="185" x2="0" y2="295" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#98d0ec" />
+                        <stop offset="0.45" stop-color="#6fb8df" />
+                        <stop offset="1" stop-color="#4e9cc8" />
+                    </linearGradient>
+                    <linearGradient id="hero-wave-3" x1="0" y1="237" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#4ba8d6" />
+                        <stop offset="0.45" stop-color="#2b8cc0" />
+                        <stop offset="1" stop-color="#1d709f" />
+                    </linearGradient>
+                    <linearGradient id="hero-wave-4" x1="0" y1="284" x2="0" y2="380" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#2580ae" />
+                        <stop offset="0.45" stop-color="#14628f" />
+                        <stop offset="1" stop-color="#0e4c72" />
+                    </linearGradient>
+                    <linearGradient id="hero-wave-5" x1="0" y1="331" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#175a86" />
+                        <stop offset="0.45" stop-color="#0a3d62" />
+                        <stop offset="1" stop-color="#072c48" />
+                    </linearGradient>
+                    <filter id="hero-wave-shadow" x="-5%" y="-20%" width="110%" height="140%">
+                        <feDropShadow dx="0" dy="-5" stdDeviation="7" flood-color="#072c48" flood-opacity="0.28" />
+                    </filter>
                 </defs>
                 <g clip-path="url(#hero-wave-clip)">
                     <rect width="400" height="400" fill="#eaf5fc" />
                     <circle cx="285" cy="95" r="38" fill="#ffffff" />
-                    <path d="M0 175C50 140 100 140 150 170S260 205 310 170S375 140 400 150V400H0Z" fill="#b5ddf2" />
-                    <path d="M0 220C45 250 100 245 145 210C195 170 250 175 290 215S365 245 400 220V400H0Z" fill="#6fb8df" />
-                    <path d="M0 270C40 235 95 230 140 260S240 305 295 265C335 237 375 245 400 260V400H0Z" fill="#2b8cc0" />
-                    <path d="M0 310C55 340 105 330 155 305S260 280 305 315S375 340 400 320V400H0Z" fill="#14628f" />
-                    <path d="M0 355C50 325 110 325 165 350S280 380 330 355S385 335 400 345V400H0Z" fill="#0a3d62" />
+                    <g filter="none" stroke="#ffffff" stroke-width="2">
+                        <path class="hero-wave" style="--wave-length: 280px; --wave-duration: 40s;" d="M-20 172q70 -54 140 0t140 0t140 0t140 0t140 0V400H-20Z" fill="url(#hero-wave-1)" stroke-opacity="0.7" filter="url(#hero-wave-shadow)" />
+                        <path class="hero-wave" style="--wave-length: 260px; --wave-duration: 34s; animation-direction: reverse;" d="M-150 218q65 70 130 0t130 0t130 0t130 0t130 0t130 0t130 0V400H-150Z" fill="url(#hero-wave-2)" stroke-opacity="0.45" filter="url(#hero-wave-shadow)" />
+                        <path class="hero-wave" style="--wave-length: 300px; --wave-duration: 30s;" d="M-60 268q75 -62 150 0t150 0t150 0t150 0t150 0t150 0V400H-60Z" fill="url(#hero-wave-3)" stroke-opacity="0.35" filter="url(#hero-wave-shadow)" />
+                        <path class="hero-wave" style="--wave-length: 270px; --wave-duration: 25s; animation-direction: reverse;" d="M-190 312q67.5 56 135 0t135 0t135 0t135 0t135 0t135 0t135 0V400H-190Z" fill="url(#hero-wave-4)" stroke-opacity="0.25" filter="url(#hero-wave-shadow)" />
+                        <path class="hero-wave" style="--wave-length: 240px; --wave-duration: 21s;" d="M-90 355q60 -48 120 0t120 0t120 0t120 0t120 0t120 0t120 0V400H-90Z" fill="url(#hero-wave-5)" stroke-opacity="0.2" filter="url(#hero-wave-shadow)" />
+                    </g>
                 </g>
             </svg>
         </div>
