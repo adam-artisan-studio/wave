@@ -12,6 +12,13 @@ name('meet-tempo');
         // Placeholder hero content. Leave the label or URL empty to hide the button.
         $heroCtaLabel = 'Get Started';
         $heroCtaUrl = route('register');
+
+        // Placeholder feature content.
+        $features = [
+            ['title' => 'One-click timer', 'description' => 'Start tracking a task with a single click.'],
+            ['title' => 'Weekly report', 'description' => 'See where your hours went at the end of each week.'],
+            ['title' => 'Project breakdown', 'description' => 'Compare the time spent on each of your projects.'],
+        ];
     @endphp
 
     <style>
@@ -52,6 +59,21 @@ name('meet-tempo');
             </div>
         </x-container>
 
+    </section>
+
+    <section class="w-full py-16 md:py-24" aria-labelledby="features-heading">
+        <x-container>
+            <h2 id="features-heading" class="sr-only">Features</h2>
+
+            <ul class="grid gap-10 md:grid-cols-3">
+                @foreach($features as $feature)
+                    <li>
+                        <h3 class="text-xl font-bold tracking-tight text-zinc-900">{{ $feature['title'] }}</h3>
+                        <p class="mt-3 text-base text-zinc-600">{{ $feature['description'] }}</p>
+                    </li>
+                @endforeach
+            </ul>
+        </x-container>
     </section>
 
 </x-layouts.marketing>
