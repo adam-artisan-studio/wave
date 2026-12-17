@@ -15,9 +15,9 @@ name('meet-tempo');
 
         // Placeholder feature content.
         $features = [
-            ['title' => 'One-click timer', 'description' => 'Start tracking a task with a single click.', 'illustration' => 'timer'],
-            ['title' => 'Weekly report', 'description' => 'See where your hours went at the end of each week.', 'illustration' => 'week'],
-            ['title' => 'Project breakdown', 'description' => 'Compare the time spent on each of your projects.', 'illustration' => 'projects'],
+            ['title' => 'One-click timer', 'description' => 'Start tracking a task with a single click.', 'illustration' => 'timer', 'background' => 'bg-blue-50'],
+            ['title' => 'Weekly report', 'description' => 'See where your hours went at the end of each week.', 'illustration' => 'week', 'background' => 'bg-emerald-50'],
+            ['title' => 'Project breakdown', 'description' => 'Compare the time spent on each of your projects.', 'illustration' => 'projects', 'background' => 'bg-violet-50'],
         ];
 
         // Sample figures drawn in the illustrations.
@@ -70,13 +70,13 @@ name('meet-tempo');
 
     </section>
 
-    <section class="w-full py-16 md:py-24" aria-labelledby="features-heading">
-        <x-container>
-            <h2 id="features-heading" class="sr-only">Features</h2>
+    <section class="w-full" aria-labelledby="features-heading">
+        <h2 id="features-heading" class="sr-only">Features</h2>
 
-            <ul class="space-y-16 md:space-y-24">
+            <ul>
                 @foreach($features as $feature)
-                    <li class="grid items-center gap-8 md:grid-cols-2 md:gap-16">
+                    <li class="w-full py-16 md:py-24 {{ $feature['background'] }}">
+                        <x-container class="grid items-center gap-8 md:grid-cols-2 md:gap-16">
                         <div class="{{ $loop->even ? 'md:order-2' : '' }}">
                             <h3 class="text-2xl font-bold tracking-tight text-zinc-900 md:text-3xl">{{ $feature['title'] }}</h3>
                             <p class="mt-3 text-base text-zinc-600 md:text-lg">{{ $feature['description'] }}</p>
@@ -144,10 +144,10 @@ name('meet-tempo');
                                 </div>
                             @endif
                         </div>
+                    </x-container>
                     </li>
                 @endforeach
             </ul>
-        </x-container>
     </section>
 
 </x-layouts.marketing>
