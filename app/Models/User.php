@@ -29,6 +29,7 @@ class User extends WaveUser
             'notification_preferences' => 'array',
             'social_links' => 'array',
             'privacy_settings' => 'array',
+            'api_providers' => 'array',
             'deletion_scheduled_at' => 'datetime',
         ]);
     }

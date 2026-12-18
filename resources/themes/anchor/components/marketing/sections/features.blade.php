@@ -7,8 +7,8 @@
     <div class="text-center">
         <div class="grid grid-cols-2 gap-x-6 gap-y-12 mt-12 text-center lg:mt-16 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-16">
             <div>
-                <div class="flex justify-center items-center mx-auto bg-zinc-100 rounded-full size-12">
-                    <x-phosphor-users-three class="w-6 h-6" />
+                <div class="flex justify-center items-center mx-auto bg-[#eaf5fc] rounded-full size-12">
+                    <x-phosphor-users-three class="w-6 h-6 text-[#0a3d62]" />
                 </div>
                 <div class="mt-6">
                     <h3 class="font-medium text-zinc-900">User Management</h3>
@@ -18,8 +18,8 @@
                 </div>
             </div>
             <div>
-                <div class="flex justify-center items-center mx-auto bg-zinc-100 rounded-full size-12">
-                    <x-phosphor-shield-check class="w-6 h-6" />
+                <div class="flex justify-center items-center mx-auto bg-[#eaf5fc] rounded-full size-12">
+                    <x-phosphor-shield-check class="w-6 h-6 text-[#0a3d62]" />
                 </div>
                 <div class="mt-6">
                     <h3 class="font-medium text-zinc-900">Secure Authentication</h3>
@@ -29,8 +29,8 @@
                 </div>
             </div>
             <div>
-                <div class="flex justify-center items-center mx-auto bg-zinc-100 rounded-full size-12">
-                    <x-phosphor-puzzle-piece class="w-6 h-6" />
+                <div class="flex justify-center items-center mx-auto bg-[#eaf5fc] rounded-full size-12">
+                    <x-phosphor-puzzle-piece class="w-6 h-6 text-[#0a3d62]" />
                 </div>
                 <div class="mt-6">
                     <h3 class="font-medium text-zinc-900">Third-Party Integrations</h3>
@@ -40,8 +40,8 @@
                 </div>
             </div>
             <div>
-                <div class="flex justify-center items-center mx-auto bg-zinc-100 rounded-full size-12">
-                    <x-phosphor-chart-bar class="w-6 h-6" />
+                <div class="flex justify-center items-center mx-auto bg-[#eaf5fc] rounded-full size-12">
+                    <x-phosphor-chart-bar class="w-6 h-6 text-[#0a3d62]" />
                 </div>
                 <div class="mt-6">
                     <h3 class="font-medium text-zinc-900">Analytics</h3>
@@ -51,8 +51,8 @@
                 </div>
             </div>
             <div>
-                <div class="flex justify-center items-center mx-auto bg-zinc-100 rounded-full size-12">
-                    <x-phosphor-paint-bucket class="w-6 h-6" />
+                <div class="flex justify-center items-center mx-auto bg-[#eaf5fc] rounded-full size-12">
+                    <x-phosphor-paint-bucket class="w-6 h-6 text-[#0a3d62]" />
                 </div>
                 <div class="mt-6">
                     <h3 class="font-medium text-zinc-900">Customizable Themes</h3>
@@ -62,8 +62,8 @@
                 </div>
             </div>
             <div>
-                <div class="flex justify-center items-center mx-auto bg-zinc-100 rounded-full size-12">
-                    <x-phosphor-gear-fine class="w-6 h-6" />
+                <div class="flex justify-center items-center mx-auto bg-[#eaf5fc] rounded-full size-12">
+                    <x-phosphor-gear-fine class="w-6 h-6 text-[#0a3d62]" />
                 </div>
                 <div class="mt-6">
                     <h3 class="font-medium text-zinc-900">Easy Setup</h3>
@@ -73,8 +73,8 @@
                 </div>
             </div>
             <div>
-                <div class="flex justify-center items-center mx-auto bg-zinc-100 rounded-full size-12">
-                    <x-phosphor-lifebuoy class="w-6 h-6" />
+                <div class="flex justify-center items-center mx-auto bg-[#eaf5fc] rounded-full size-12">
+                    <x-phosphor-lifebuoy class="w-6 h-6 text-[#0a3d62]" />
                 </div>
                 <div class="mt-6">
                     <h3 class="font-medium text-zinc-900">Community Support</h3>
@@ -84,8 +84,8 @@
                 </div>
             </div>
             <div>
-                <div class="flex justify-center items-center mx-auto bg-zinc-100 rounded-full size-12">
-                    <x-phosphor-images-square class="w-6 h-6" />
+                <div class="flex justify-center items-center mx-auto bg-[#eaf5fc] rounded-full size-12">
+                    <x-phosphor-images-square class="w-6 h-6 text-[#0a3d62]" />
                 </div>
                 <div class="mt-6">
                     <h3 class="font-medium text-zinc-900">File Management</h3>
